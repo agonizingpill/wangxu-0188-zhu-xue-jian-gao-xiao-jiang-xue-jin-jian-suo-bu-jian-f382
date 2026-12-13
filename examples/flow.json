@@ -1,0 +1,157 @@
+[
+  {
+    "action": "announce",
+    "body": {
+      "grant_id": "G",
+      "majors": [
+        "*"
+      ],
+      "grades": [
+        "2",
+        "3"
+      ],
+      "min_score": 80,
+      "documents": [
+        "成绩单"
+      ],
+      "closes": 60,
+      "yuan": 4000
+    },
+    "expect": {
+      "yuan": 4000
+    }
+  },
+  {
+    "action": "enrol",
+    "body": {
+      "student": "S",
+      "major": "水利",
+      "grade": "2",
+      "score": 83,
+      "enrolled": true
+    },
+    "expect": {
+      "score": 83
+    }
+  },
+  {
+    "action": "review",
+    "body": {
+      "file_id": "M",
+      "student": "S",
+      "document": "成绩单",
+      "accepted": false,
+      "explanation": "缺盖章"
+    },
+    "expect": {
+      "accepted": false
+    }
+  },
+  {
+    "action": "find",
+    "body": {
+      "lookup": "q",
+      "student": "S",
+      "day": 40
+    },
+    "expect": {
+      "pending": {
+        "G": [
+          "成绩单"
+        ]
+      }
+    }
+  },
+  {
+    "action": "submit",
+    "body": {
+      "application": "a",
+      "lookup": "q",
+      "grant_id": "G",
+      "day": 41
+    },
+    "error": "missing_evidence"
+  },
+  {
+    "action": "review",
+    "body": {
+      "file_id": "M",
+      "student": "S",
+      "document": "成绩单",
+      "accepted": true,
+      "explanation": "已盖章"
+    },
+    "expect": {
+      "accepted": true
+    }
+  },
+  {
+    "action": "find",
+    "body": {
+      "lookup": "p",
+      "student": "S",
+      "day": 44
+    },
+    "expect": {
+      "pending": {
+        "G": []
+      }
+    }
+  },
+  {
+    "action": "submit",
+    "body": {
+      "application": "a",
+      "lookup": "p",
+      "grant_id": "G",
+      "day": 45
+    },
+    "expect": {
+      "amount": 4000
+    }
+  },
+  {
+    "action": "submit",
+    "body": {
+      "application": "b",
+      "lookup": "p",
+      "grant_id": "G",
+      "day": 46
+    },
+    "error": "duplicate_application"
+  },
+  {
+    "action": "enrol",
+    "body": {
+      "student": "S",
+      "major": "水利",
+      "grade": "2",
+      "score": 76,
+      "enrolled": true
+    },
+    "expect": {
+      "score": 76
+    }
+  },
+  {
+    "action": "submit",
+    "body": {
+      "application": "c",
+      "lookup": "p",
+      "grant_id": "G",
+      "day": 47
+    },
+    "error": "refresh_eligibility"
+  },
+  {
+    "action": "find",
+    "body": {
+      "lookup": "z",
+      "student": "S",
+      "day": 48
+    },
+    "expect": {
+      "picks": []
+    }
+  }
+]
